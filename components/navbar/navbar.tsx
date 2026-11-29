@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { navItems, navbarActions } from "../../constants/navItems";
 import PrimaryBtn from "../common/buttons/PrimaryBtn";
 import Topbar from "../topbar/topbar";
@@ -26,6 +27,11 @@ function Chevron() {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   return (
     <header className="w-full">
@@ -36,13 +42,13 @@ export default function Navbar() {
 
       {/* ───────── Main navbar ───────── */}
       <nav className="w-full border-b border-[#D7C2B1] bg-[linear-gradient(180deg,#FCEBDC_0%,#F8E8D8_100%)]">
-        <nav className="relative mx-auto flex h-18.75 max-w-360 items-center justify-between px-5 lg:px-10">
+        <div className="relative mx-auto flex h-18.75 max-w-360 items-center justify-between px-4 sm:px-5 lg:px-10">
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
             {/* <Image src="/logo.svg" alt="Fitsonaa" width={64} height={64} /> */}
             <div className="leading-none">
-              <p className="font-serif text-[40px] font-bold text-[#2A0D00]">
+              <p className="font-serif text-[32px] font-bold text-[#2A0D00] sm:text-[40px]">
                 Suman
               </p>
               <p className="mt-1 text-[12px] text-[#281809]">
@@ -114,11 +120,62 @@ export default function Navbar() {
 
           {/* Action button */}
           <div className="flex items-center">
-            <Link href={navbarActions.explore.href}>
+            <Link className="hidden lg:block" href={navbarActions.explore.href}>
               <PrimaryBtn size="md">{navbarActions.explore.label}</PrimaryBtn>
             </Link>
+            <button
+              type="button"
+              className="ml-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D7C2B1] text-[#4A2E1B] transition hover:bg-[#F3D9C2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#82471E] lg:hidden"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen((open) => !open)}
+            >
+              <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
+              <span className="flex w-5 flex-col gap-1.25" aria-hidden="true">
+                <span className={`h-0.5 w-full rounded bg-current transition-transform ${mobileOpen ? "translate-y-1.75 rotate-45" : ""}`} />
+                <span className={`h-0.5 w-full rounded bg-current transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
+                <span className={`h-0.5 w-full rounded bg-current transition-transform ${mobileOpen ? "-translate-y-1.75 -rotate-45" : ""}`} />
+              </span>
+            </button>
           </div>
-        </nav>
+          {mobileOpen && (
+            <div id="mobile-navigation" className="absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-b border-[#D7C2B1] bg-[#FCEBDC] px-4 pb-5 pt-3 shadow-xl lg:hidden">
+              <nav aria-label="Mobile navigation" className="mx-auto max-w-2xl">
+                <ul className="divide-y divide-[#E7D4C4]">
+                  {navItems.map((item) => {
+                    const isActive = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                    const showDropdown = item.hasDropdown && !!item.children?.length;
+                    return (
+                      <li key={item.href} className="py-1">
+                        <div className="flex items-center">
+                          <Link href={item.href} className={`flex-1 rounded-lg px-3 py-3 text-[15px] font-medium ${isActive ? "text-[#82471E]" : "text-[#281809]"}`}>
+                            {item.label}
+                          </Link>
+                          {showDropdown && (
+                            <details className="group">
+                              <summary aria-label={`Show ${item.label} links`} className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full text-[#4A2E1B] hover:bg-[#F3D9C2] [&::-webkit-details-marker]:hidden">
+                                <span className="transition-transform group-open:rotate-180"><Chevron /></span>
+                              </summary>
+                              <ul className="grid grid-cols-1 gap-1 pb-2 pl-3 sm:grid-cols-2">
+                                {item.children!.map((child) => (
+                                  <li key={child.href}><Link href={child.href} className={`block rounded-lg px-3 py-2.5 text-sm hover:bg-[#F3D9C2] ${pathname === child.href ? "font-semibold text-[#82471E]" : "text-[#4A2E1B]"}`}>{child.label}</Link></li>
+                                ))}
+                              </ul>
+                            </details>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Link href={navbarActions.explore.href} className="mt-4 block">
+                  <PrimaryBtn size="md" fullWidth>{navbarActions.explore.label}</PrimaryBtn>
+                </Link>
+              </nav>
+            </div>
+          )}
+        </div>
       </nav>
     </header>
   );

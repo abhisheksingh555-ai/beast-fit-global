@@ -12,12 +12,15 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/" },
+  {
+    label: "Home",
+    href: "/",
+  },
 
   {
     label: "About",
     href: "/about",
-    hasDropdown: false,
+    hasDropdown: true,
     children: [
       { label: "About Coach Sona", href: "/about/coach-sona" },
       { label: "Our Story", href: "/about/our-story" },
@@ -28,7 +31,7 @@ export const navItems: NavItem[] = [
   {
     label: "Programs",
     href: "/programs",
-    hasDropdown: false,
+    hasDropdown: true,
     children: [
       { label: "Fitness Programs", href: "/programs/fitness" },
       { label: "Yoga Sessions", href: "/programs/yoga" },
@@ -71,36 +74,34 @@ export const navItems: NavItem[] = [
   },
 
   {
-    label: "Wellness",
-    href: "/wellness",
+    label: "Coaches",
+    href: "/coaches",
     hasDropdown: false,
-    children: [
-      { label: "Holistic Wellness", href: "/wellness/holistic" },
-      { label: "Mindfulness", href: "/wellness/mindfulness" },
-    ],
   },
 
   {
-    label: "Shop",
-    href: "/shop",
+    label: "Health Support",
+    href: "/health-support",
     hasDropdown: false,
-    children: [
-      { label: "TrenDz Thrift Store", href: "/shop/trendz" },
-    ],
   },
 
   {
-    label: "Blog",
-    href: "/blog",
+    label: "Video Stories",
+    href: "/video-stories",
     hasDropdown: false,
-    children: [
-      { label: "Fitness Tips", href: "/blog/fitness" },
-      { label: "Diet Plans", href: "/blog/diet" },
-      { label: "Motivation", href: "/blog/motivation" },
-    ],
   },
 
-  { label: "Contact", href: "/contact" },
+  {
+    label: "Pricing",
+    href: "/pricing",
+    hasDropdown: false,
+  },
+
+  {
+    label: "Contact",
+    href: "/contact",
+    hasDropdown: false,
+  },
 ];
 
 export const navbarActions = {

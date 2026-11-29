@@ -1,9 +1,10 @@
-import CoachSection from "@/components/coach-section/coach-section";
-import Footer from "@/components/footer/footer";
+import MeetOurCoaches from "@/components/coach-section/meet-our-coaches";
 import HeroSection from "@/components/hero-section/hero-section";
-import Navbar from "@/components/navbar/navbar";
+import OurImpact from "@/components/impact/our-impact";
+import MembershipOptions from "@/components/membership/membership-options";
 import SevenService from "@/components/service/service";
-import ShowCases from "@/components/show-case/show-case";
+import ShowCases from "@/components/show-case/show-cases";
+
 
 export default function Home() {
   return (
@@ -15,16 +16,14 @@ export default function Home() {
         Skip to main content
       </a>
 
-      <Navbar />
-
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <SevenService />
         <ShowCases />
-        <CoachSection />
+        <MeetOurCoaches />
+        <OurImpact/>
+        <MembershipOptions/>
       </main>
-
-      <Footer />
     </>
   );
 }
