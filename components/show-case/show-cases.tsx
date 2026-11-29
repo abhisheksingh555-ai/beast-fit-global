@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -9,63 +10,23 @@ export default function ShowCases() {
   return (
     <section
       aria-labelledby="programs-heading"
-      className="
-        relative isolate overflow-hidden
-        bg-[#f2e3d2]
-        px-4 py-10
-        sm:px-6 sm:py-12
-        lg:px-8 lg:py-14
-      "
+      className="relative overflow-hidden bg-[#f2e3d2] px-3 py-5 sm:px-5 sm:py-6 lg:px-6 lg:py-7"
     >
-      {/* Subtle warm radial glow */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute inset-0 -z-10
-          bg-[radial-gradient(circle_at_top,rgba(255,250,244,0.65),transparent_62%)]
-        "
-      />
-
-      {/* Decorative botanical elements */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -left-8 bottom-0 -z-10
-          select-none font-serif text-[190px] leading-none
-          text-[#8c5a32]/15 sm:text-[240px]
-        "
-      >
-        ❧
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -right-12 top-0 -z-10
-          select-none font-serif text-[180px] leading-none
-          text-[#8c5a32]/12
-        "
-      >
-        ❧
-      </div>
-
       <div className="mx-auto max-w-[1600px]">
+
         {/* Heading */}
-        <div className="mb-7 text-center sm:mb-9 lg:mb-10">
-          <div className="mb-1.5 flex items-center justify-center gap-4 sm:gap-5">
-            <span className="h-px w-12 bg-linear-to-r from-transparent to-[#a4734d] sm:w-20" />
+        <div className="mb-5 text-center sm:mb-6">
+          <div className="mb-1 flex items-center justify-center gap-3">
+            <span className="h-px w-10 bg-[#a4734d] sm:w-16" />
 
             <h2
               id="programs-heading"
-              className="
-                font-serif text-2xl font-bold tracking-tight
-                text-[#2d180a] sm:text-3xl lg:text-[36px]
-              "
+              className="font-serif text-2xl font-bold tracking-tight text-[#2d180a] sm:text-3xl lg:text-[36px]"
             >
               Our Programs
             </h2>
 
-            <span className="h-px w-12 bg-linear-to-l from-transparent to-[#a4734d] sm:w-20" />
+            <span className="h-px w-10 bg-[#a4734d] sm:w-16" />
           </div>
 
           <p className="mx-auto max-w-xl text-xs font-medium text-[#5c3d28] sm:text-sm">
@@ -73,12 +34,12 @@ export default function ShowCases() {
           </p>
         </div>
 
-        {/* Program cards */}
+        {/* Program Cards */}
         <ul
           role="list"
           className="
             grid grid-flow-col auto-cols-[88%]
-            gap-4 overflow-x-auto pb-4
+            gap-3 overflow-x-auto pb-2
             snap-x snap-mandatory scrollbar-none
 
             sm:grid-flow-row sm:auto-cols-auto
@@ -86,7 +47,7 @@ export default function ShowCases() {
 
             lg:grid-cols-3
             xl:grid-cols-6
-            xl:gap-4 2xl:gap-5
+            xl:gap-3
           "
         >
           {programs.map((program) => (
@@ -96,20 +57,20 @@ export default function ShowCases() {
                 aria-label={`Explore ${program.title}`}
                 className="
                   group relative isolate flex
-                  h-51.25 overflow-hidden
-                  rounded-[20px] border border-[#e2ccb4] bg-[#593B29]
-                  shadow-[0_6px_18px_rgba(78,42,18,0.12)]
+                  h-56 overflow-hidden
+                  rounded-xl border border-[#e2ccb4]
+                  bg-[#593B29]
+                  shadow-[0_4px_12px_rgba(78,42,18,0.10)]
                   transition-all duration-300
-                  hover:-translate-y-1.5
+                  hover:-translate-y-1
                   hover:border-[#cfa982]
-                  hover:shadow-[0_14px_30px_rgba(78,42,18,0.22)]
+                  hover:shadow-[0_12px_25px_rgba(78,42,18,0.20)]
                   focus-visible:outline-2
                   focus-visible:outline-offset-4
                   focus-visible:outline-[#5e3419]
-                  sm:h-56.25
-                  lg:h-58.75
-                  xl:h-51.25
-                  2xl:h-55
+                  sm:h-60
+                  lg:h-64
+                  xl:h-56
                 "
               >
                 <Image
@@ -129,23 +90,19 @@ export default function ShowCases() {
                   "
                 />
 
-                {/* Image overlay */}
+                {/* Image Overlay */}
                 <span
                   aria-hidden="true"
                   className="
                     pointer-events-none absolute inset-0 -z-10
-                    bg-linear-to-t from-[#20130D]/95
-                    via-[#20130D]/30 to-transparent
+                    bg-[#20130D]/45
                   "
                 />
 
-                <span
-                  className="
-                    flex h-full w-full flex-col justify-end
-                    p-4 sm:p-5 xl:p-3 2xl:p-4
-                  "
-                >
-                  {/* Program icon */}
+                {/* Card Content */}
+                <span className="flex h-full w-full flex-col justify-end p-4 sm:p-5">
+
+                  {/* Program Icon */}
                   <span
                     aria-hidden="true"
                     className="
@@ -153,10 +110,9 @@ export default function ShowCases() {
                       items-center justify-center rounded-full
                       border border-[#EAD8C5]/80
                       bg-[#fbf6f0]/95 text-[#5e3419]
-                      shadow-md backdrop-blur-md
+                      shadow-md
                       transition-all duration-300
                       group-hover:scale-110 group-hover:bg-white
-                      xl:size-10 2xl:size-11
                     "
                   >
                     <HugeiconsIcon

@@ -2,7 +2,7 @@ import MeetOurCoaches from "@/components/coach-section/meet-our-coaches";
 import HeroSection from "@/components/hero-section/hero-section";
 import OurImpact from "@/components/impact/our-impact";
 import MembershipOptions from "@/components/membership/membership-options";
-import SevenService from "@/components/service/service";
+// import SevenService from "@/components/service/service";
 import ShowCases from "@/components/show-case/show-cases";
 
 
@@ -18,7 +18,7 @@ export default function Home() {
 
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
-        <SevenService />
+        {/* <SevenService /> */}
         <ShowCases />
         <MeetOurCoaches />
         <OurImpact/>
