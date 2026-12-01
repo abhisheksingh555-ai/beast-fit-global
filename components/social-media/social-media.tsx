@@ -1,3 +1,4 @@
+
 import { HugeiconsIcon } from "@hugeicons/react";
 import { socialLinks } from "@/constants/social-media";
 
@@ -7,6 +8,7 @@ interface SocialMediaIconProps {
   className?: string;
   iconClassName?: string;
   gap?: number;
+  direction?: "row" | "column";
 }
 
 export default function SocialMediaIcon({
@@ -15,13 +17,19 @@ export default function SocialMediaIcon({
   className = "",
   iconClassName = "",
   gap = 5,
+  direction = "row",
 }: SocialMediaIconProps) {
   const filteredSocials = socialLinks.filter((social) =>
     socials.includes(social.id)
   );
 
   return (
-    <div className={`flex items-center ${className}`} style={{ gap: `${gap * 4}px` }}>
+    <div
+      className={`flex items-center ${
+        direction === "row" ? "flex-row" : "flex-col"
+      } ${className}`}
+      style={{ gap: `${gap * 4}px` }}
+    >
       {filteredSocials.map((social) => (
         <a
           key={social.id}
@@ -30,7 +38,7 @@ export default function SocialMediaIcon({
           rel="noopener noreferrer"
           aria-label={social.name}
           title={social.name}
-          className={`transition-colors duration-300 hover:text-white/60 ${iconClassName}`}
+          className={`inline-flex items-center justify-center transition-all duration-300 ease-in-out ${iconClassName}`}
         >
           <HugeiconsIcon
             icon={social.icon}
