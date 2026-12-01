@@ -1,0 +1,185 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Tick02Icon,
+  ArrowRight01Icon,
+  StarIcon,
+} from "@hugeicons/core-free-icons";
+import { membershipPlans } from "./memberships";
+
+export default function MembershipOptions() {
+  return (
+    <section
+      aria-labelledby="membership-options-heading"
+      className="relative w-full overflow-hidden bg-[#f2e3d2] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14"
+    >
+      {/* soft ambient glow */}
+      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-xl -translate-x-1/2 rounded-full bg-[#e8c9a3]/50 blur-3xl" />
+
+      <div className="relative mx-auto max-w-6xl">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mb-7 flex max-w-xl flex-col items-center text-center sm:mb-10"
+        >
+          <h2
+            id="membership-options-heading"
+            className="font-serif text-[28px] font-bold leading-tight tracking-tight text-[#2d180a] sm:text-4xl"
+          >
+            Membership <span className="text-[#8c5a32]">Options</span>
+          </h2>
+          <div className="mt-3 h-0.75 w-12 rounded-full bg-[#a66a27]" />
+          <p className="mt-3 text-sm leading-relaxed text-[#65462f] sm:text-[15px]">
+            Choose a plan that fits your goal, lifestyle and level of support.
+          </p>
+        </motion.div>
+
+        {/* Cards: swipe row on mobile, 3-column grid on desktop */}
+        <div
+          className="
+            -mx-4 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto
+            scroll-smooth px-4 pb-6 pt-5
+            scrollbar-none [&::-webkit-scrollbar]:hidden
+            sm:-mx-6 sm:px-6
+            lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0 lg:pt-4
+          "
+        >
+          {membershipPlans.map((plan, index) => {
+            const hot = plan.highlighted;
+
+            return (
+              <motion.div
+                key={plan.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.08 + index * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -5 }}
+                className={`
+                  relative flex w-[82%] shrink-0 snap-center flex-col justify-between
+                  rounded-[26px] p-5 sm:w-[46%] sm:p-6 lg:w-auto
+                  ${
+                    hot
+                      ? "bg-linear-to-b from-[#5e3419] to-[#2d180a] text-white shadow-[0_22px_44px_-14px_rgba(45,24,10,0.65)] lg:-my-3 lg:py-9"
+                      : "border border-[#e3ceb7] bg-[#fbf6f0] text-[#2d180a] shadow-[0_8px_22px_-10px_rgba(78,42,18,0.18)]"
+                  }
+                `}
+              >
+                {/* decorative corner glow on highlighted card */}
+                {hot && (
+                  <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#d9a877]/25 blur-2xl" />
+                )}
+
+                {/* Badge */}
+                {plan.badge && (
+                  <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full bg-linear-to-r from-[#e0b574] to-[#c28a4a] px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#2d180a] shadow-md">
+                    <HugeiconsIcon
+                      icon={StarIcon}
+                      size={11}
+                      strokeWidth={2}
+                      className="fill-[#2d180a]"
+                    />
+                    {plan.badge}
+                  </span>
+                )}
+
+                <div className="relative">
+                  {/* Name */}
+                  <h3
+                    className={`font-serif text-xl font-bold sm:text-[22px] ${
+                      hot ? "text-[#f5d9a8]" : "text-[#2d180a]"
+                    }`}
+                  >
+                    {plan.name}
+                  </h3>
+
+                  {/* Price */}
+                  <div className="mt-3 flex items-baseline gap-1.5">
+                    <span
+                      className={`font-serif text-[34px] font-bold leading-none tracking-tight sm:text-[38px] ${
+                        hot ? "text-white" : "text-[#2d180a]"
+                      }`}
+                    >
+                      {plan.price}
+                    </span>
+                    <span
+                      className={`text-xs font-medium ${
+                        hot ? "text-[#e8d2b9]" : "text-[#6c4b34]"
+                      }`}
+                    >
+                      {plan.billingCycle}
+                    </span>
+                  </div>
+
+                  <div
+                    className={`my-4 h-px w-full ${
+                      hot ? "bg-white/15" : "bg-[#e5d1bc]"
+                    }`}
+                  />
+
+                  {/* Features */}
+                  <ul className="space-y-3">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className={`flex items-start gap-2.5 text-[13.5px] leading-snug ${
+                          hot ? "text-[#f5e6d3]" : "text-[#472d1b]"
+                        }`}
+                      >
+                        <span
+                          className={`mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                            hot
+                              ? "bg-[#e0b574] text-[#2d180a]"
+                              : "bg-[#5e3419]/10 text-[#5e3419]"
+                          }`}
+                        >
+                          <HugeiconsIcon
+                            icon={Tick02Icon}
+                            size={12}
+                            strokeWidth={3}
+                          />
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* CTA */}
+                <div className="relative mt-6">
+                  <Link
+                    href={`/checkout/${plan.slug}`}
+                    className={`group flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold transition-all duration-300 active:scale-[0.98] ${
+                      hot
+                        ? "bg-linear-to-r from-[#e0b574] to-[#c28a4a] text-[#2d180a] shadow-[0_10px_22px_-8px_rgba(224,181,116,0.6)] hover:brightness-110"
+                        : "bg-linear-to-b from-[#5e3419] to-[#42220d] text-[#fdf8f3] shadow-md shadow-[#42220d]/20 hover:brightness-110"
+                    }`}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <HugeiconsIcon
+                      icon={ArrowRight01Icon}
+                      size={17}
+                      strokeWidth={2.2}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
