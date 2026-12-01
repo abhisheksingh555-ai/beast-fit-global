@@ -20,7 +20,7 @@ export const navItems: NavItem[] = [
   {
     label: "About",
     href: "/about",
-    hasDropdown: true,
+    hasDropdown: false,
     children: [
       { label: "About Coach Sona", href: "/about/coach-sona" },
       { label: "Our Story", href: "/about/our-story" },
@@ -31,7 +31,7 @@ export const navItems: NavItem[] = [
   {
     label: "Programs",
     href: "/programs",
-    hasDropdown: true,
+    hasDropdown: false,
     children: [
       { label: "Fitness Programs", href: "/programs/fitness" },
       { label: "Yoga Sessions", href: "/programs/yoga" },
@@ -80,12 +80,6 @@ export const navItems: NavItem[] = [
   },
 
   {
-    label: "Health Support",
-    href: "/health-support",
-    hasDropdown: false,
-  },
-
-  {
     label: "Video Stories",
     href: "/video-stories",
     hasDropdown: false,
@@ -93,7 +87,7 @@ export const navItems: NavItem[] = [
 
   {
     label: "Pricing",
-    href: "/pricing",
+    href: "/membership",
     hasDropdown: false,
   },
 

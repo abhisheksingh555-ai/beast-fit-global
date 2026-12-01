@@ -1,14 +1,15 @@
 import MeetOurCoaches from "@/components/coach-section/meet-our-coaches";
+import WhatsApp from "@/components/common/whats-app/whats-app";
 import HeroSection from "@/components/hero-section/hero-section";
 import OurImpact from "@/components/impact/our-impact";
 import MembershipOptions from "@/components/membership/membership-options";
 // import SevenService from "@/components/service/service";
 import ShowCases from "@/components/show-case/show-cases";
 
-
 export default function Home() {
   return (
     <>
+      <WhatsApp />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-[#2C1D13] focus:px-4 focus:py-2 focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-[#2C1D13]"
@@ -21,8 +22,8 @@ export default function Home() {
         {/* <SevenService /> */}
         <ShowCases />
         <MeetOurCoaches />
-        <OurImpact/>
-        <MembershipOptions/>
+        <OurImpact />
+        <MembershipOptions />
       </main>
     </>
   );
