@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -5,6 +6,9 @@ type CommonHeroSectionProps = {
   title: string;
   name?: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: string;
   button?: {
     label: string;
     href: string;
@@ -15,6 +19,9 @@ export default function CommonHeroSection({
   title,
   name,
   description,
+  image = "/hero-section-02.png",
+  imageAlt = "Fitness coach in the studio",
+  imagePosition = "object-center lg:object-[center_35%]",
   button,
 }: CommonHeroSectionProps) {
   return (
@@ -48,11 +55,11 @@ export default function CommonHeroSection({
 
         <figure className="relative m-0 aspect-452/263 w-full overflow-hidden rounded-[clamp(1rem,4vw,1.25rem)] lg:aspect-[1.94]">
           <Image
-            src="/hero-section-02.png"
-            alt="Coach Sona with her arms outstretched in the studio"
+            src={image}
+            alt={imageAlt}
             fill
             sizes="(min-width: 1440px) 650px, (min-width: 1024px) 46vw, 91vw"
-            className="object-cover object-center lg:object-[center_35%]"
+            className={`object-cover ${imagePosition}`}
           />
         </figure>
       </div>
