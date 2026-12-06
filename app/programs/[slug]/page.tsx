@@ -1,12 +1,11 @@
-
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
-import ShowCasesDetails from "@/components/show-case/show-case-details";
 import {
   programs,
   getProgramBySlug,
-} from "@/components/show-case/show-case-data";
+} from "@/components/programs/program-show-case-data";
+import ShowCasesDetails from "@/components/programs/program-show-case-details";
 
 export function generateStaticParams() {
   return programs.map((program) => ({
@@ -18,7 +17,6 @@ type ProgramPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-// Resolve URL parameters inside the Suspense boundary
 async function ProgramPageContent({ params }: ProgramPageProps) {
   const { slug } = await params;
 
@@ -28,7 +26,11 @@ async function ProgramPageContent({ params }: ProgramPageProps) {
     notFound();
   }
 
-  return <ShowCasesDetails slug={program.slug} />;
+  return (
+    <>
+      <ShowCasesDetails slug={program.slug} />
+    </>
+  );
 }
 
 export default function ProgramPage({ params }: ProgramPageProps) {
