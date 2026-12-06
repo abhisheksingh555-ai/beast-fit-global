@@ -1,4 +1,4 @@
-import MeetOurCoaches from "@/components/coach-section/meet-our-coaches";
+import { CoachShowcase } from "@/components/coach-section/meet-our-coaches";
 import WhatsApp from "@/components/common/whats-app/whats-app";
 import HeroSection from "@/components/hero-section/hero-section";
 import OurImpact from "@/components/impact/our-impact";
@@ -23,7 +23,14 @@ export default function Home() {
           heading="Explore Our Programs"
           subheading="Swipe to browse all available coaching and fitness tracks."
         />
-        <MeetOurCoaches />
+        <CoachShowcase
+          layout="scroll"
+          heading="Meet Our Expert Coaches"
+          subheading="Learn from the best in the industry."
+          columns={4}
+          showStats={true}
+          showViewAll={true}
+        />
         <OurImpact />
         <MembershipOptions />
       </main>
