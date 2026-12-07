@@ -16,18 +16,18 @@ export const socialLinks: SocialLink[] = [
     id: "instagram",
     name: "Instagram",
     icon: InstagramIcon,
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/beastfitglobal?knvt=M2NjdjZybGxvbWtz",
   },
   {
     id: "facebook",
     name: "Facebook",
     icon: Facebook01Icon,
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/share/1cs12x2nFR/",
   },
   {
     id: "whatsapp",
     name: "WhatsApp",
     icon: WhatsappIcon,
-    href: "https://wa.me/",
+    href: "https://wa.me/917255968847",
   },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navItems, navbarActions } from "../../constants/navItems";
@@ -46,15 +47,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
-            {/* <Image src="/logo.svg" alt="Fitsonaa" width={64} height={64} /> */}
-            <div className="leading-none">
-              <p className="font-serif text-[32px] font-bold text-[#2A0D00] sm:text-[40px]">
-                Suman
-              </p>
-              <p className="mt-1 text-[12px] text-[#281809]">
-                Move • Heal • Grow
-              </p>
-            </div>
+            <Image src="/images/logo-Photoroom.svg" alt="Fitsonaa" width={210} height={210} />
           </Link>
 
           {/* Navigation links */}
