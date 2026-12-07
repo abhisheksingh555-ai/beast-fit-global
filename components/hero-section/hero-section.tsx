@@ -44,9 +44,9 @@ export default function HeroSection() {
           id="hero-title"
           className="mt-6 font-serif text-[clamp(2rem,10.4vw,3.5rem)] font-bold leading-[1.02] tracking-tight lg:text-[clamp(2rem,3.8vw,3.75rem)]"
         >
-          <span className="block">Stronger Body</span>
+          <span className="block">MOVE STRONG</span>
           <span className="block">
-            Happier You <span aria-hidden="true">♡</span>
+            LIVE LONG <span aria-hidden="true">♡</span>
           </span>
         </h1>
 
@@ -55,8 +55,7 @@ export default function HeroSection() {
         </p>
 
         <p className="mt-3 max-w-[46ch] text-[clamp(0.875rem,3.5vw,1.125rem)] font-medium leading-snug lg:max-w-[32ch] lg:text-base">
-          Train smart, live healthy, and discover your best version with Coach
-          Sona.
+          Train smart, live healthy, and discover your best version with Our Experts.
         </p>
 
         <Link
@@ -81,7 +80,7 @@ export default function HeroSection() {
 
       <figure className="relative mx-auto mb-1.5 aspect-452/263 w-[90.8%] overflow-hidden rounded-[clamp(1rem,4vw,1.25rem)] lg:m-0 lg:aspect-auto lg:w-full lg:rounded-none">
         <Image
-          src="/hero-section-02.png"
+          src="/images/hero-section.png"
           alt="Coach Sona with her arms outstretched in the studio"
           fill
           sizes="(min-width: 1024px) 58vw, 91vw"

@@ -15,14 +15,14 @@ export interface TopBarItem {
 export const topBar: TopBarItem[] = [
   {
     id: "location",
-    value: "Muzaffarpur, Bihar",
+    value: "Delhi, India",
     icon: Location01Icon,
   },
   {
     id: "email",
-    value: "hello@fitsonaa.com",
+    value: "beastfitglobal@gmail.com",
     icon: Mail01Icon,
-    href: "mailto:hello@fitsonaa.com",
+    href: "mailto:beastfitglobal@gmail.com",
   },
   {
     id: "coverage",
