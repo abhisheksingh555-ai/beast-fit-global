@@ -16,9 +16,9 @@ import {
   CheckmarkCircle02Icon,
 } from "@hugeicons/core-free-icons";
 
-const CONTACT_EMAIL = "hello@yourdomain.com";
-const DISPLAY_PHONE = "+91 98765 43210";
-const WHATSAPP_NUMBER = "919876543210";
+const CONTACT_EMAIL = "beastfitglobal@gmail.com";
+const DISPLAY_PHONE = "+91 7322968847";
+const WHATSAPP_NUMBER = "7322968847";
 
 function buildWhatsAppUrl(text?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
