@@ -43,7 +43,7 @@ export const navItems: NavItem[] = [
   {
     label: "Services",
     href: "/services",
-    hasDropdown: true,
+    hasDropdown: false,
     children: [
       { label: "Customized Diet Plan", href: "/services/customized-diet-plan" },
       { label: "Customized Workout Plan", href: "/services/customized-workout-plan" },

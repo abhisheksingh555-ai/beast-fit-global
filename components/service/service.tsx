@@ -1,9 +1,6 @@
-
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 
 import {
   CATEGORIES,
@@ -40,18 +37,14 @@ interface WellnessServicesProps {
 
   defaultCategory?: ServiceCategory;
 
-  basePath?: string;
-
   className?: string;
-
-  onSelectService?: (service: WellnessService) => void;
 }
 
 interface ServiceCardProps {
   service: WellnessService;
-  basePath?: string;
   className?: string;
-  onSelect?: (service: WellnessService) => void;
+  /** Used for the staggered entrance animation */
+  index?: number;
 }
 
 /* ---------------------------------------
@@ -64,13 +57,15 @@ const ServiceIcon: React.FC<{
   if (!type) return null;
 
   const iconClass =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFE7DA] text-[#5C4E3C]";
+    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5DCCD] bg-[#EFE7DA] text-[#5C4E3C] " +
+    "transition-all duration-300 ease-out " +
+    "group-hover:scale-110 group-hover:-rotate-6 group-hover:border-[#5C4E3C] group-hover:bg-[#5C4E3C] group-hover:text-[#FBF8F3]";
 
   return (
     <div className={iconClass}>
       {type === "utensils" && (
         <svg
-          className="h-5 w-5"
+          className="h-4 w-4"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -86,7 +81,7 @@ const ServiceIcon: React.FC<{
 
       {type === "runner" && (
         <svg
-          className="h-5 w-5"
+          className="h-4 w-4"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -103,7 +98,7 @@ const ServiceIcon: React.FC<{
 
       {type === "scales" && (
         <svg
-          className="h-5 w-5"
+          className="h-4 w-4"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -118,144 +113,234 @@ const ServiceIcon: React.FC<{
           <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
         </svg>
       )}
+
+      {type === "bicep" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M6.5 14.5 4 17l3 3 2.5-2.5" />
+          <path d="M17 11a4 4 0 0 0-7.5-1.8L7 12l4 4 2.8-2.5A4 4 0 0 0 17 11Z" />
+          <path d="M14 7a3 3 0 0 1 6 0c0 2-1.5 3.5-3 4.5" />
+        </svg>
+      )}
+
+      {type === "heart" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+      )}
+
+      {type === "butterfly" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 6v12" />
+          <path d="M12 8c-2.5-3-7-3.5-8.5-1S4.5 12 12 12" />
+          <path d="M12 12c-7.5 0-9.5 3.5-8 6s6 1.5 8-1.5" />
+          <path d="M12 8c2.5-3 7-3.5 8.5-1S19.5 12 12 12" />
+          <path d="M12 12c7.5 0 9.5 3.5 8 6s-6 1.5-8-1.5" />
+        </svg>
+      )}
+
+      {type === "droplet" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+      )}
+
+      {type === "sparkles" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+        </svg>
+      )}
+
+      {type === "calendar" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect width="18" height="18" x="3" y="4" rx="2" />
+          <path d="M16 2v4" />
+          <path d="M8 2v4" />
+          <path d="M3 10h18" />
+        </svg>
+      )}
+
+      {type === "users" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      )}
+
+      {type === "message" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      )}
+
+      {type === "award" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+        </svg>
+      )}
+
+      {type === "flame" && (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+        </svg>
+      )}
     </div>
   );
 };
 
 /* ---------------------------------------
-   Arrow Icon
---------------------------------------- */
-
-const ArrowIcon = () => (
-  <svg
-    className="h-3 w-3"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M5 12h14m-6-6 6 6-6 6" />
-  </svg>
-);
-
-/* ---------------------------------------
-   Service Card
+   Service Card (hover + entrance effects)
 --------------------------------------- */
 
 export const ServiceCard: React.FC<ServiceCardProps> = ({
   service,
-  basePath = "/services",
   className = "",
-  onSelect,
+  index = 0,
 }) => {
-  const hasImage = Boolean(service.image);
+  const pillItems =
+    service.tags && service.tags.length > 0
+      ? service.tags
+      : [service.category];
 
-  const href =
-    service.href ??
-    `${basePath.replace(/\/+$/, "")}/${service.slug}`;
-
-  const cardContent = (
-    <>
-      {/* Main Content */}
-      <div className="relative z-10 flex items-start justify-between gap-2.5">
-
-        {/* Left Icon */}
-        {service.iconType && service.iconType !== "scales" && (
-          <ServiceIcon type={service.iconType} />
-        )}
-
-        {/* Title & Subtitle */}
-        <div className={`min-w-0 flex-1 ${hasImage ? "pr-12" : ""}`}>
-          <h3 className="font-serif text-[15px] font-bold leading-snug tracking-tight text-[#2C241B]">
-            {service.title}
-          </h3>
-
-          {service.subtitle && (
-            <p className="mt-1 text-[11.5px] leading-tight text-[#6B5E50]">
-              {service.subtitle}
-            </p>
-          )}
-        </div>
-
-        {/* Scales Icon */}
-        {service.iconType === "scales" && (
-          <ServiceIcon type="scales" />
-        )}
-      </div>
-
-      {/* Next.js Image */}
-      {service.image && (
-        <div className="pointer-events-none absolute bottom-0 right-0 h-[92%] w-28 select-none sm:w-32">
-          <Image
-            src={service.image}
-            alt={service.imageAlt ?? service.title}
-            fill
-            sizes="128px"
-            className="object-contain object-bottom opacity-95 transition-transform duration-300 group-hover:scale-105"
-          />
-        </div>
-      )}
-
-      {/* Footer */}
-      <div className="relative z-10 mt-4 flex items-center justify-between">
-        <span className="text-[11px] font-medium text-[#5C4E3C]">
-          {service.showLearnMore
-            ? service.learnMoreLabel ?? "Learn More"
-            : ""}
-        </span>
-
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFE8DC] text-[#4A3F32] transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-[#E2D6C3]">
-          <ArrowIcon />
-        </span>
-      </div>
-    </>
-  );
-
-  const cardClassName = `
-    group relative flex min-h-[118px] h-full flex-col
-    justify-between overflow-hidden rounded-xl
-    border border-[#DFD5C7] bg-[#FBF8F3]
-    p-4 shadow-[0_1px_2px_rgba(44,36,27,0.03)]
-    transition-all duration-200
-    hover:bg-[#F5EFE6] hover:shadow-md
-    ${className}
-  `;
-
-  // Navigation card
-  if (href) {
-    return (
-      <Link
-        href={href}
-        onClick={() => onSelect?.(service)}
-        aria-label={`${service.title}${service.showLearnMore ? ", learn more" : ""}`}
-        className={cardClassName}
-      >
-        {cardContent}
-      </Link>
-    );
-  }
-
-  // Interactive card without navigation
-  if (onSelect) {
-    return (
-      <button
-        type="button"
-        onClick={() => onSelect(service)}
-        aria-label={`Select ${service.title}`}
-        className={`${cardClassName} w-full text-left`}
-      >
-        {cardContent}
-      </button>
-    );
-  }
-
-  // Non-interactive card
   return (
-    <article className={cardClassName}>
-      {cardContent}
+    <article
+      style={{ animationDelay: `${Math.min(index, 12) * 50}ms` }}
+      className={`
+        group relative flex h-full flex-col justify-between overflow-hidden
+        rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] p-5
+        shadow-[0_1px_2px_rgba(44,36,27,0.03)]
+        transition-all duration-300 ease-out
+        motion-safe:animate-[card-in_0.5s_ease-out_backwards]
+        hover:-translate-y-1 hover:border-[#C9B79C]
+        hover:shadow-[0_14px_30px_-10px_rgba(44,36,27,0.22)]
+        ${className}
+      `}
+    >
+      {/* Accent line that draws in on hover */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.75 origin-left scale-x-0 bg-linear-to-r from-[#B8935A] to-[#E3CC9F] transition-transform duration-500 ease-out group-hover:scale-x-100"
+      />
+
+      {/* Soft corner glow */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#E3CC9F]/0 blur-2xl transition-colors duration-500 group-hover:bg-[#E3CC9F]/40"
+      />
+
+      <div className="relative">
+        {/* Top Icon */}
+        {service.iconType && (
+          <div className="mb-3.5">
+            <ServiceIcon type={service.iconType} />
+          </div>
+        )}
+
+        {/* Title & Description */}
+        <h3 className="font-serif text-[16px] font-bold leading-snug tracking-tight text-[#2C241B] transition-colors duration-300 group-hover:text-[#7A5A2E]">
+          {service.title}
+        </h3>
+
+        {service.subtitle && (
+          <p className="mt-2 text-xs leading-relaxed text-[#6B5E50] transition-colors duration-300 group-hover:text-[#4A3F33]">
+            {service.subtitle}
+          </p>
+        )}
+      </div>
+
+      {/* Static Pills */}
+      <div className="relative mt-4 flex flex-wrap gap-1.5">
+        {pillItems.map((tag) => (
+          <span
+            key={tag}
+            className="inline-block rounded-md bg-[#EFE8DC] px-2 py-0.5 text-[10.5px] font-medium text-[#5C4E3C] transition-colors duration-300 group-hover:bg-[#E6DAC5]"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
     </article>
   );
 };
@@ -287,6 +372,12 @@ const BENTO_ROWS = [
   },
 ] as const;
 
+const COL_SPAN_CLASSES: Record<1 | 2 | 3, string> = {
+  1: "lg:col-span-1",
+  2: "lg:col-span-2",
+  3: "lg:col-span-3",
+};
+
 /* ---------------------------------------
    Wellness Services Showcase
 --------------------------------------- */
@@ -294,7 +385,7 @@ const BENTO_ROWS = [
 export const WellnessServices: React.FC<WellnessServicesProps> = ({
   items = WELLNESS_SERVICES,
 
-  layout = "bento",
+  layout = "grid",
   columns = 4,
 
   categories = CATEGORIES,
@@ -305,25 +396,21 @@ export const WellnessServices: React.FC<WellnessServicesProps> = ({
   showHeader = true,
   showCategories = true,
 
-  defaultCategory = "All",
-
-  basePath = "/services",
+  defaultCategory = "All Plans",
 
   className = "",
-
-  onSelectService,
 }) => {
   const [activeCategory, setActiveCategory] =
     useState<ServiceCategory>(defaultCategory);
 
   /* Filter Services */
   const filteredServices = useMemo(() => {
-    if (activeCategory === "All") {
+    if (activeCategory === "All Plans") {
       return items;
     }
 
     return items.filter(
-      (service) => service.category === activeCategory,
+      (service) => service.category === activeCategory
     );
   }, [items, activeCategory]);
 
@@ -336,9 +423,9 @@ export const WellnessServices: React.FC<WellnessServicesProps> = ({
 
   /* Container Layouts */
   const containerClasses: Record<ServiceLayoutMode, string> = {
-    bento: "flex flex-col gap-3",
+    bento: "flex flex-col gap-4",
 
-    grid: `grid gap-3 ${gridColumns[columns]}`,
+    grid: `grid gap-4 ${gridColumns[columns]}`,
 
     scroll:
       "flex flex-nowrap gap-4 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
@@ -348,38 +435,39 @@ export const WellnessServices: React.FC<WellnessServicesProps> = ({
       snap-x snap-mandatory
       [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
       md:grid md:overflow-visible md:pb-0
-      md:gap-6 ${gridColumns[columns]}
+      md:gap-5 ${gridColumns[columns]}
     `,
   };
 
   /* Card Widths */
   const cardWidthClasses: Record<ServiceLayoutMode, string> = {
     bento: "w-full",
-
     grid: "w-full",
-
     scroll: "w-[285px] shrink-0 snap-start sm:w-[320px]",
-
-    "mobile-scroll":
-      "w-[285px] shrink-0 snap-start md:w-full",
+    "mobile-scroll": "w-[285px] shrink-0 snap-start md:w-full",
   };
 
   /* Render Individual Card */
-  const renderCard = (service: WellnessService, extraClass = "") => (
+  const renderCard = (
+    service: WellnessService,
+    extraClass = "",
+    index = 0
+  ) => (
     <ServiceCard
       key={service.id}
       service={service}
-      basePath={basePath}
-      onSelect={onSelectService}
       className={extraClass}
+      index={index}
     />
   );
 
   /* Render Bento Rows */
   const renderBentoRows = () => {
+    let runningIndex = 0;
+
     return BENTO_ROWS.map(({ row, className: rowClass }) => {
       const rowItems = filteredServices.filter(
-        (service) => service.row === row,
+        (service) => service.row === row
       );
 
       if (rowItems.length === 0) return null;
@@ -387,18 +475,16 @@ export const WellnessServices: React.FC<WellnessServicesProps> = ({
       return (
         <div
           key={row}
-          className={`grid gap-3 ${rowClass}`}
+          className={`grid gap-4 ${rowClass}`}
         >
           {rowItems.map((service) => (
             <div
               key={service.id}
               className={
-                service.colSpan
-                  ? `lg:col-span-${service.colSpan}`
-                  : ""
+                service.colSpan ? COL_SPAN_CLASSES[service.colSpan] : ""
               }
             >
-              {renderCard(service)}
+              {renderCard(service, "", runningIndex++)}
             </div>
           ))}
         </div>
@@ -408,24 +494,24 @@ export const WellnessServices: React.FC<WellnessServicesProps> = ({
 
   /* Render Services */
   const renderServices = () => {
-    // Original bento arrangement for All category
-    if (layout === "bento" && activeCategory === "All") {
+    if (layout === "bento" && activeCategory === "All Plans") {
       return renderBentoRows();
     }
 
-    // Filtered services use regular responsive grid
     if (layout === "bento" || layout === "grid") {
       return (
         <div className={containerClasses.grid}>
-          {filteredServices.map((service) => renderCard(service))}
+          {filteredServices.map((service, i) =>
+            renderCard(service, "", i)
+          )}
         </div>
       );
     }
 
     return (
       <div className={containerClasses[layout]}>
-        {filteredServices.map((service) =>
-          renderCard(service, cardWidthClasses[layout]),
+        {filteredServices.map((service, i) =>
+          renderCard(service, cardWidthClasses[layout], i)
         )}
       </div>
     );
@@ -440,84 +526,77 @@ export const WellnessServices: React.FC<WellnessServicesProps> = ({
         ${className}
       `}
     >
-      <div className="mx-auto max-w-[1400px]">
+      {/* Keyframes for card entrance (or move to global CSS / tailwind.config) */}
+      <style>{`
+        @keyframes card-in {
+          from { opacity: 0; transform: translateY(14px) scale(0.98); }
+          to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+      `}</style>
 
+      <div className="mx-auto max-w-350">
         {/* Section Header */}
         {showHeader && (
-          <div className="mb-8">
+          <div className="mb-8 text-center">
             <h2 className="font-serif text-3xl font-bold tracking-tight text-[#251E16] sm:text-4xl">
               {heading}
             </h2>
 
             {description && (
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6B5E50]">
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6B5E50]">
                 {description}
               </p>
             )}
           </div>
         )}
 
-        {/* Main Layout */}
-        <div
-          className={
-            showCategories
-              ? "flex flex-col gap-6 md:flex-row md:gap-8"
-              : "w-full"
-          }
-        >
+        {/* Centered Category Filter Bar */}
+        {showCategories && (
+          <nav
+            aria-label="Service categories"
+            className="mb-8 flex flex-wrap items-center justify-center gap-2 overflow-x-auto pb-1"
+          >
+            {categories.map((category) => {
+              const isActive = activeCategory === category;
 
-          {/* Category Navigation */}
-          {showCategories && (
-            <aside className="w-full shrink-0 md:w-36 md:border-r md:border-[#DFD5C7] md:pr-4">
-              <nav
-                aria-label="Service categories"
-                className="flex gap-3 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:pb-0"
-              >
-                {categories.map((category) => {
-                  const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`
+                    whitespace-nowrap rounded-md px-3.5 py-1.5
+                    text-xs font-semibold transition-all duration-200 active:scale-95 sm:text-sm
+                    ${
+                      isActive
+                        ? "border border-[#DFD5C7] bg-[#EFE7DA] text-[#251E16] shadow-sm"
+                        : "text-[#5C4E3C] hover:-translate-y-0.5 hover:bg-[#EFE8DC] hover:text-[#251E16]"
+                    }
+                  `}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </nav>
+        )}
 
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveCategory(category)}
-                      className={`
-                        whitespace-nowrap py-1 text-left
-                        font-serif text-sm transition-colors
-                        sm:text-[15px]
-                        ${
-                          isActive
-                            ? "font-bold text-[#251E16] underline decoration-[#8C7A65] underline-offset-4"
-                            : "font-semibold text-[#5C4E3C] hover:text-[#251E16]"
-                        }
-                      `}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </nav>
-            </aside>
+        {/* Services (key replays the entrance animation on tab change) */}
+        <div key={activeCategory} className="min-w-0 w-full">
+          {filteredServices.length > 0 ? (
+            renderServices()
+          ) : (
+            <div className="rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-5 py-12 text-center">
+              <p className="font-serif text-lg font-bold text-[#2C241B]">
+                No services found
+              </p>
+
+              <p className="mt-2 text-sm text-[#6B5E50]">
+                There are currently no services in this category.
+              </p>
+            </div>
           )}
-
-          {/* Services */}
-          <div className="min-w-0 flex-1">
-            {filteredServices.length > 0 ? (
-              renderServices()
-            ) : (
-              <div className="rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-5 py-12 text-center">
-                <p className="font-serif text-lg font-bold text-[#2C241B]">
-                  No services found
-                </p>
-
-                <p className="mt-2 text-sm text-[#6B5E50]">
-                  There are currently no services in this category.
-                </p>
-              </div>
-            )}
-          </div>
-
         </div>
       </div>
     </section>
