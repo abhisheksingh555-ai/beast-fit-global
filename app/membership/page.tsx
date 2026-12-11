@@ -53,15 +53,12 @@ export default function MembershipPlans() {
           </p>
         </motion.div>
 
-        {/* Membership cards */}
+        {/* Show every membership plan together on the plans page. */}
         <div
           className="
-            -mx-4 flex snap-x snap-mandatory items-stretch gap-4
-            overflow-x-auto scroll-smooth px-4 pb-8 pt-5
-            scrollbar-none [&::-webkit-scrollbar]:hidden
-            sm:-mx-6 sm:px-6
-            lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-7
-            lg:overflow-visible lg:px-0 lg:pb-0 lg:pt-5
+            grid grid-cols-1 items-stretch gap-5 pt-5
+            sm:grid-cols-2 sm:gap-6
+            lg:grid-cols-3 lg:gap-7
           "
         >
           {membershipPlans.map((plan, index) => {
@@ -80,10 +77,10 @@ export default function MembershipPlans() {
                 }}
                 whileHover={{ y: -6 }}
                 className={`
-                  relative flex w-[84%] shrink-0 snap-center flex-col
+                  relative flex w-full flex-col
                   justify-between overflow-visible rounded-[26px] p-6
                   transition-shadow duration-300
-                  sm:w-[46%] sm:p-7 lg:w-auto
+                  sm:p-7
                   ${
                     highlighted
                       ? "bg-linear-to-b from-[#5E3419] to-[#2D180A] text-white shadow-[0_22px_44px_-14px_rgba(45,24,10,0.55)] lg:-my-3 lg:py-10"
