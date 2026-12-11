@@ -28,6 +28,6 @@ export const socialLinks: SocialLink[] = [
     id: "whatsapp",
     name: "WhatsApp",
     icon: WhatsappIcon,
-    href: "https://wa.me/917255968847",
+    href: "https://wa.me/917322968847",
   },
 ];

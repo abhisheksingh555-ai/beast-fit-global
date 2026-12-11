@@ -51,11 +51,11 @@ export default function HeroSection() {
         </h1>
 
         <p className="mt-3 text-[clamp(0.6875rem,2.8vw,0.875rem)] font-semibold leading-relaxed">
-          Fitness · Yoga · Zumba · Wellness · Mindfulness
+          Nutrition · Strength · Zumba · Yoga · Stress Management
         </p>
 
         <p className="mt-3 max-w-[46ch] text-[clamp(0.875rem,3.5vw,1.125rem)] font-medium leading-snug lg:max-w-[32ch] lg:text-base">
-          Train smart, live healthy, and discover your best version with Our Experts.
+          Rediscover Yourself. Reclaim Your Fitness. Transform Naturally with Our Experts.
         </p>
 
         <Link

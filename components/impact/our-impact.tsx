@@ -23,14 +23,14 @@ interface ImpactStat {
 const IMPACT_STATS: ImpactStat[] = [
   {
     id: "clients",
-    target: 1000,
+    target: 10000,
     suffix: "+",
     decimals: 0,
     label: "Clients Transformed",
   },
   {
     id: "satisfaction",
-    target: 98,
+    target: 100,
     suffix: "%",
     decimals: 0,
     label: "Client Satisfaction",

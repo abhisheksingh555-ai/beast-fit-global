@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
+
 import {
   ArrowRight01Icon,
   Calendar03Icon,
@@ -10,10 +11,10 @@ import {
 } from "@hugeicons/core-free-icons";
 
 import CommonHeroSection from "../common/common-hero-section/common-hero-section";
+
 import {
   programs,
   getProgramBySlug,
-  type ProgramSlug,
 } from "./program-show-case-data";
 
 type ShowCasesDetailsProps = {
@@ -31,13 +32,17 @@ export default function ShowCasesDetails({
 
   const normalizedBasePath = basePath.replace(/\/+$/, "");
 
+  // Fix TypeScript never inference for related program slugs.
+  const recommendedSlugs: readonly string[] = program.related;
+
   const recommendedPrograms = programs.filter((item) =>
-    (program.related as readonly ProgramSlug[]).includes(item.slug),
+    recommendedSlugs.includes(item.slug),
   );
 
   return (
     <main className="overflow-hidden bg-sand text-espresso">
       {/* Hero Section */}
+
       <CommonHeroSection
         name={program.name}
         title={program.heroTitle}
@@ -49,10 +54,12 @@ export default function ShowCasesDetails({
       />
 
       {/* Program Overview: Image Left, Content Right */}
+
       <section id="program-overview" className="bg-sand py-10 lg:py-14">
         <div className="container-main grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
 
           {/* Left Column: Image */}
+
           <div className="order-1 lg:col-span-6">
             <div className="relative aspect-16/11 w-full overflow-hidden rounded-(--card-radius) border border-warm-border bg-cream shadow-[0_12px_30px_rgb(44_29_19/10%)]">
               <Image
@@ -78,6 +85,7 @@ export default function ShowCasesDetails({
           </div>
 
           {/* Right Column: Details & Actions */}
+
           <div className="order-2 lg:col-span-6">
             <p className="script-eyebrow text-walnut">
               Make time for balance
@@ -92,6 +100,7 @@ export default function ShowCasesDetails({
             </p>
 
             {/* Program Metadata Pills */}
+
             <div className="mt-4 flex flex-wrap gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-warm-border bg-warm-white px-3.5 py-1.5 text-xs font-semibold text-espresso">
                 <HugeiconsIcon
@@ -113,6 +122,7 @@ export default function ShowCasesDetails({
             </div>
 
             {/* Highlights */}
+
             <ul className="mt-5 space-y-2">
               {program.highlights.map((item) => (
                 <li
@@ -130,6 +140,7 @@ export default function ShowCasesDetails({
             </ul>
 
             {/* Key Benefits */}
+
             {program.benefits.length > 0 && (
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {program.benefits.map((benefit) => (
@@ -150,6 +161,7 @@ export default function ShowCasesDetails({
             )}
 
             {/* Primary & Secondary Action Buttons */}
+
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link href="/contact" className="btn-primary group">
                 <span>Enquire About {program.name}</span>
@@ -173,6 +185,7 @@ export default function ShowCasesDetails({
       </section>
 
       {/* Recommended / Suggested Programs */}
+
       {recommendedPrograms.length > 0 && (
         <section
           id="programs"
@@ -181,7 +194,8 @@ export default function ShowCasesDetails({
         >
           <div className="container-main">
 
-            {/* Section Heading - No Underline */}
+            {/* Section Heading */}
+
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="script-eyebrow text-walnut">
@@ -208,6 +222,7 @@ export default function ShowCasesDetails({
             </div>
 
             {/* Suggestion Cards */}
+
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {recommendedPrograms.map((item) => {
                 const targetHref = `${normalizedBasePath}/${item.slug}`;
@@ -219,6 +234,7 @@ export default function ShowCasesDetails({
                   >
                     <div>
                       {/* Card Image */}
+
                       <div className="p-2.5 pb-0">
                         <div className="relative aspect-16/10 w-full overflow-hidden rounded-[calc(var(--card-radius)-6px)] bg-cream">
                           <Image
@@ -232,6 +248,7 @@ export default function ShowCasesDetails({
                           <div className="absolute inset-0 bg-linear-to-t from-(--espresso)/40 via-transparent to-transparent" />
 
                           {/* Category Badge */}
+
                           <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-(--espresso)/85 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
                             <HugeiconsIcon
                               icon={item.icon}
@@ -242,6 +259,7 @@ export default function ShowCasesDetails({
                           </span>
 
                           {/* Duration Badge */}
+
                           <span className="absolute right-2.5 bottom-2.5 rounded-full bg-warm-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-espresso">
                             {item.duration}
                           </span>
@@ -249,6 +267,7 @@ export default function ShowCasesDetails({
                       </div>
 
                       {/* Card Content */}
+
                       <div className="p-5 pt-4">
                         <p className="text-xs font-semibold text-walnut">
                           {item.name}
@@ -265,6 +284,7 @@ export default function ShowCasesDetails({
                     </div>
 
                     {/* Card Action */}
+
                     <div className="px-5 pt-1 pb-5">
                       <Link
                         href={targetHref}
