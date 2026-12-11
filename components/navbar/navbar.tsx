@@ -47,7 +47,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/images/logo-Photoroom.svg" alt="Fitsonaa" width={210} height={210} />
+            <Image src="/images/logo-Photoroom.svg" alt="Fitsonaa" width={210} height={210} className="h-10 w-auto"/>
           </Link>
 
           {/* Navigation links */}
