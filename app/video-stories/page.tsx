@@ -1,19 +1,26 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
+
 import {
   InstagramIcon,
   Facebook01Icon,
   YoutubeIcon,
   PlayIcon,
   ArrowUpRight01Icon,
-  Cancel01Icon,
 } from "@hugeicons/core-free-icons";
-import Image from "next/image";
 
-import { videoStories, type SocialPlatform } from "./video-stories";
+import {
+  videoStories,
+  type SocialPlatform,
+  type VideoStory,
+} from "./video-stories";
+
+const IG_HEADER_HEIGHT = 64;
+const FB_HEADER_HEIGHT = 56;
 
 const platforms = [
   {
@@ -38,31 +45,184 @@ const platforms = [
   },
 ] as const;
 
-export default function VideoStories() {
-  const [activePlatform, setActivePlatform] = useState<SocialPlatform>("all");
+function getPlatformIcon(platform: string) {
+  switch (platform) {
+    case "instagram":
+      return InstagramIcon;
+    case "facebook":
+      return Facebook01Icon;
+    case "youtube":
+      return YoutubeIcon;
+    default:
+      return PlayIcon;
+  }
+}
 
-  const [selectedVideo, setSelectedVideo] = useState<
-    (typeof videoStories)[number] | null
-  >(null);
+function getYouTubeThumbnail(url: string): string | null {
+  try {
+    const parsedUrl = new URL(url);
+    const segments = parsedUrl.pathname.split("/").filter(Boolean);
+    let videoId = "";
+
+    if (parsedUrl.hostname === "youtu.be") {
+      videoId = segments[0] || "";
+    } else if (["embed", "shorts", "live", "v"].includes(segments[0] ?? "")) {
+      videoId = segments[1] || "";
+    } else {
+      videoId = parsedUrl.searchParams.get("v") || "";
+    }
+
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+      return null;
+    }
+
+    return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  } catch {
+    return null;
+  }
+}
+
+function getInstagramShortcode(url: string): string | null {
+  const match = url.match(/\/(?:p|reel|reels|tv)\/([^/?#]+)/);
+  return match?.[1] ?? null;
+}
+
+function getFacebookEmbedSrc(url: string): string | null {
+  try {
+    const parsedUrl = new URL(url);
+    const isDirectVideo =
+      /\/(?:videos|reel|watch)\b/.test(parsedUrl.pathname) ||
+      parsedUrl.hostname.includes("fb.watch");
+
+    const plugin = isDirectVideo ? "video.php" : "post.php";
+    const pluginUrl = new URL(`https://www.facebook.com/plugins/${plugin}`);
+    pluginUrl.searchParams.set("href", url);
+    pluginUrl.searchParams.set("show_text", "false");
+    pluginUrl.searchParams.set("width", "500");
+
+    return pluginUrl.toString();
+  } catch {
+    return null;
+  }
+}
+
+function FallbackCard({ platform }: { platform: VideoStory["platform"] }) {
+  const PlatformIcon = getPlatformIcon(platform);
+
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-[#E8D3BD] via-[#C99A72] to-[#743D1D]">
+      <div className="text-center text-white">
+        <HugeiconsIcon icon={PlatformIcon} size={42} />
+        <p className="mt-2 text-xs font-semibold capitalize">
+          {platform} video
+        </p>
+        <p className="mt-1 text-[10px] text-white/80">
+          Preview unavailable
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function VideoThumbnail({
+  video,
+  isFirst,
+}: {
+  video: VideoStory;
+  isFirst: boolean;
+}) {
+  const [imageError, setImageError] = useState(false);
+
+  if (video.platform === "youtube") {
+    const thumbnail = getYouTubeThumbnail(video.videoUrl);
+
+    if (!thumbnail || imageError) {
+      return <FallbackCard platform="youtube" />;
+    }
+
+    return (
+      <Image
+        src={thumbnail}
+        alt={`${video.title} thumbnail`}
+        fill
+        loading={isFirst ? "eager" : "lazy"}
+        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        onError={() => setImageError(true)}
+        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    );
+  }
+
+  if (video.platform === "instagram") {
+    const shortcode = getInstagramShortcode(video.videoUrl);
+
+    if (!shortcode) {
+      return <FallbackCard platform="instagram" />;
+    }
+
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#E8D3BD]">
+        <iframe
+          title={`${video.title} Instagram preview`}
+          src={`https://www.instagram.com/reel/${shortcode}/embed/`}
+          loading="lazy"
+          allowFullScreen
+          scrolling="no"
+          className="absolute left-0 w-full border-0"
+          style={{
+            top: -IG_HEADER_HEIGHT,
+            height: `calc(100% + ${IG_HEADER_HEIGHT}px + 200px)`,
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (video.platform === "facebook") {
+    const embedSrc = getFacebookEmbedSrc(video.videoUrl);
+
+    if (!embedSrc) {
+      return <FallbackCard platform="facebook" />;
+    }
+
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#E8D3BD]">
+        <iframe
+          title={`${video.title} Facebook preview`}
+          src={embedSrc}
+          loading="lazy"
+          allowFullScreen
+          scrolling="no"
+          className="absolute left-0 w-full border-0"
+          style={{
+            top: -FB_HEADER_HEIGHT,
+            height: `calc(100% + ${FB_HEADER_HEIGHT}px + 140px)`,
+          }}
+        />
+      </div>
+    );
+  }
+
+  return <FallbackCard platform={video.platform} />;
+}
+
+function openOriginalVideo(url: string) {
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+export default function VideoStories() {
+  const [activePlatform, setActivePlatform] =
+    useState<SocialPlatform>("all");
 
   const filteredVideos = useMemo(() => {
-    if (activePlatform === "all") return videoStories;
-
-    return videoStories.filter((video) => video.platform === activePlatform);
-  }, [activePlatform]);
-
-  const getPlatformIcon = (platform: string) => {
-    switch (platform) {
-      case "instagram":
-        return InstagramIcon;
-      case "facebook":
-        return Facebook01Icon;
-      case "youtube":
-        return YoutubeIcon;
-      default:
-        return PlayIcon;
+    if (activePlatform === "all") {
+      return videoStories;
     }
-  };
+
+    return videoStories.filter(
+      (video) => video.platform === activePlatform
+    );
+  }, [activePlatform]);
 
   return (
     <section className="min-h-screen bg-[#F2E3D2] text-[#2C1D13]">
@@ -86,8 +246,12 @@ export default function VideoStories() {
                       : "text-[#743D1D] hover:bg-[#743D1D]/10"
                   }`}
                 >
-                  {Icon && <HugeiconsIcon icon={Icon} size={21} />}
-                  {!Icon && <HugeiconsIcon icon={PlayIcon} size={21} />}
+                  {Icon ? (
+                    <HugeiconsIcon icon={Icon} size={21} />
+                  ) : (
+                    <HugeiconsIcon icon={PlayIcon} size={21} />
+                  )}
+
                   {platform.label}
                 </button>
               );
@@ -95,10 +259,13 @@ export default function VideoStories() {
           </div>
 
           <div className="mt-14 rounded-2xl bg-[#E8D3BD] p-5">
-            <p className="text-sm font-bold">Real People. Real Results.</p>
+            <p className="text-sm font-bold">
+              Real People. Real Results.
+            </p>
+
             <p className="mt-2 text-xs leading-6 text-[#743D1D]/75">
-              Watch fitness journeys, workout tips and inspiring transformations
-              from our community.
+              Watch fitness journeys, workout tips and inspiring
+              transformations from our community.
             </p>
           </div>
         </aside>
@@ -106,7 +273,6 @@ export default function VideoStories() {
         {/* MAIN CONTENT */}
         <div className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
           {/* MOBILE PLATFORM FILTER */}
-
           <div className="no-scrollbar mb-8 flex gap-2 overflow-x-auto pb-2 md:hidden">
             {platforms.map((platform) => {
               const Icon = platform.icon;
@@ -125,6 +291,7 @@ export default function VideoStories() {
                   }`}
                 >
                   {Icon && <HugeiconsIcon icon={Icon} size={17} />}
+
                   {platform.label}
                 </button>
               );
@@ -137,7 +304,11 @@ export default function VideoStories() {
               <h2 className="text-xl font-bold sm:text-2xl">
                 {activePlatform === "all"
                   ? "Latest Videos"
-                  : `${platforms.find((p) => p.id === activePlatform)?.label} Videos`}
+                  : `${
+                      platforms.find(
+                        (platform) => platform.id === activePlatform
+                      )?.label
+                    } Videos`}
               </h2>
             </div>
           </div>
@@ -157,43 +328,42 @@ export default function VideoStories() {
                     key={video.id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, delay: index * 0.05 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: index * 0.05,
+                    }}
                     className="group overflow-hidden rounded-2xl border border-[#743D1D]/10 bg-[#FBF5EE] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#743D1D]/10"
                   >
                     {/* THUMBNAIL */}
-                    <button
-                      onClick={() => setSelectedVideo(video)}
-                      className="relative block aspect-16/10 w-full overflow-hidden text-left"
-                      aria-label={`Play ${video.title}`}
-                    >
-                      <Image
-                        src={video.thumbnail}
-                        alt={video.title}
-                        fill
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
+                    <div className="relative aspect-16/10 w-full overflow-hidden bg-[#E8D3BD]">
+                      <VideoThumbnail video={video} isFirst={index === 0} />
 
-                      <div className="absolute inset-0 bg-linear-to-t from-[#2C1D13]/75 via-transparent to-[#2C1D13]/10" />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openOriginalVideo(video.videoUrl)
+                        }
+                        className="absolute inset-0 z-10 flex items-center justify-center bg-linear-to-t from-[#2C1D13]/75 via-transparent to-[#2C1D13]/10 text-left"
+                        aria-label={`Watch ${video.title} on ${video.platform}`}
+                      >
+                        <span className="absolute left-4 top-4 rounded-full bg-[#F2E3D2] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#743D1D]">
+                          {video.category}
+                        </span>
 
-                      <span className="absolute left-4 top-4 rounded-full bg-[#F2E3D2] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#743D1D]">
-                        {video.category}
-                      </span>
+                        <span className="absolute bottom-4 right-4 rounded-md bg-black/60 px-2 py-1 text-xs font-semibold text-white">
+                          {video.duration}
+                        </span>
 
-                      <span className="absolute bottom-4 right-4 rounded-md bg-black/60 px-2 py-1 text-xs font-semibold text-white">
-                        {video.duration}
-                      </span>
-
-                      <span className="absolute inset-0 flex items-center justify-center">
                         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-[#743D1D] shadow-xl transition-transform duration-300 group-hover:scale-110">
                           <HugeiconsIcon icon={PlayIcon} size={25} />
                         </span>
-                      </span>
 
-                      <span className="absolute bottom-4 left-4 flex items-center gap-2 text-xs font-semibold capitalize text-white">
-                        <HugeiconsIcon icon={PlatformIcon} size={17} />
-                        {video.platform}
-                      </span>
-                    </button>
+                        <span className="absolute bottom-4 left-4 flex items-center gap-2 text-xs font-semibold capitalize text-white">
+                          <HugeiconsIcon icon={PlatformIcon} size={17} />
+                          {video.platform}
+                        </span>
+                      </button>
+                    </div>
 
                     {/* VIDEO DETAILS */}
                     <div className="p-5">
@@ -206,11 +376,18 @@ export default function VideoStories() {
                       </p>
 
                       <button
-                        onClick={() => setSelectedVideo(video)}
+                        type="button"
+                        onClick={() =>
+                          openOriginalVideo(video.videoUrl)
+                        }
                         className="mt-5 flex items-center gap-2 text-sm font-bold text-[#743D1D] transition-all hover:gap-3"
                       >
                         Watch Video
-                        <HugeiconsIcon icon={ArrowUpRight01Icon} size={17} />
+
+                        <HugeiconsIcon
+                          icon={ArrowUpRight01Icon}
+                          size={17}
+                        />
                       </button>
                     </div>
                   </motion.article>
@@ -219,7 +396,10 @@ export default function VideoStories() {
             </motion.div>
           ) : (
             <div className="rounded-2xl border border-dashed border-[#743D1D]/30 py-20 text-center">
-              <p className="text-lg font-bold">No videos found</p>
+              <p className="text-lg font-bold">
+                No videos found
+              </p>
+
               <p className="mt-2 text-sm text-[#743D1D]/65">
                 Try selecting another platform.
               </p>
@@ -227,44 +407,6 @@ export default function VideoStories() {
           )}
         </div>
       </div>
-
-      {/* VIDEO MODAL */}
-      {selectedVideo && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B120D]/90 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedVideo(null)}
-        >
-          <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[#F2E3D2] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setSelectedVideo(null)}
-              aria-label="Close video"
-              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#2C1D13]/80 text-white transition hover:bg-[#743D1D]"
-            >
-              <HugeiconsIcon icon={Cancel01Icon} size={22} />
-            </button>
-
-            <div className="aspect-video w-full">
-              <iframe
-                src={`${selectedVideo.embedUrl}?autoplay=1`}
-                title={selectedVideo.title}
-                className="h-full w-full"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-
-            <div className="p-5">
-              <h3 className="text-xl font-bold">{selectedVideo.title}</h3>
-              <p className="mt-1 text-sm text-[#743D1D]/70">
-                {selectedVideo.description}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
