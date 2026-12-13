@@ -16,8 +16,8 @@ export const membershipPlans: MembershipPlan[] = [
     id: "starter",
     slug: "starter",
     name: "Monthly Plan",
-    price: "₹3,499",
-    amountInPaise: 349900,
+    price: "₹1",
+    amountInPaise: 100,
     billingCycle: "/ month*",
     features: [
       "Personalized workout guidance",

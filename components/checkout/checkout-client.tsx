@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import Script from "next/script";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
@@ -284,8 +283,6 @@ export default function CheckoutPaymentCard({
 
   return (
     <>
-      <Script src={RAZORPAY_CHECKOUT_SCRIPT} strategy="afterInteractive" />
-
       <div className="relative overflow-hidden rounded-3xl border border-[#D8BFA8] bg-[#FAF1E8] p-6 shadow-[0_18px_50px_-24px_rgba(78,42,18,0.35)] md:p-8">
         <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-[#E8C9A3]/60 blur-3xl" />
 
