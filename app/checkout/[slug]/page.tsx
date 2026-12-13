@@ -6,9 +6,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CheckmarkCircle02Icon,
   ArrowLeft01Icon,
-  ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
 import { membershipPlans } from "@/components/membership/memberships";
+import CheckoutPaymentCard from "@/components/checkout/checkout-client";
 
 interface MembershipPageProps {
   params: Promise<{
@@ -120,54 +120,7 @@ async function MembershipContent({
             </div>
           </div>
 
-          {/* Pricing card */}
-          <div className="relative overflow-hidden rounded-3xl border border-[#D8BFA8] bg-[#FAF1E8] p-6 shadow-[0_18px_50px_-24px_rgba(78,42,18,0.35)] md:p-8">
-            <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-[#E8C9A3]/60 blur-3xl" />
-            <div className="relative">
-
-            {plan.badge && (
-              <span className="inline-flex rounded-full bg-[#C58A55] px-4 py-1.5 text-xs font-bold tracking-wider text-white">
-                {plan.badge}
-              </span>
-            )}
-
-            <h2 className="mt-4 text-xl font-bold">
-              Membership summary
-            </h2>
-
-            <div className="mt-5 flex items-baseline gap-2">
-              <span className="font-serif text-4xl font-bold text-[#743D1D] md:text-5xl">
-                {plan.price}
-              </span>
-
-              <span className="text-sm text-[#876C57]">
-                {plan.billingCycle}
-              </span>
-            </div>
-
-            <div className="my-5 border-t border-[#D8BFA8]" />
-
-            <p className="text-sm leading-6 text-[#765C49]">
-              Everything listed here is included with your {plan.name} plan.
-            </p>
-
-            <Link
-              href={`/checkout/${plan.slug}`}
-              className="mt-6 flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b from-[#9C582C] to-[#743D1D] px-5 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:brightness-110"
-            >
-              Continue to Checkout
-
-              <HugeiconsIcon
-                icon={ArrowRight01Icon}
-                size={19}
-              />
-            </Link>
-
-            <p className="mt-4 text-center text-xs text-[#876C57]">
-              Ready when you are. Your next step starts here.
-            </p>
-            </div>
-          </div>
+          <CheckoutPaymentCard plan={plan} />
         </div>
       </div>
     </main>

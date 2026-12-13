@@ -3,6 +3,7 @@ export interface MembershipPlan {
   slug: string;
   name: string;
   price: string;
+  amountInPaise: number;
   billingCycle: string;
   badge?: string;
   highlighted?: boolean;
@@ -16,6 +17,7 @@ export const membershipPlans: MembershipPlan[] = [
     slug: "starter",
     name: "Monthly Plan",
     price: "₹3,499",
+    amountInPaise: 349900,
     billingCycle: "/ month*",
     features: [
       "Personalized workout guidance",
@@ -32,6 +34,7 @@ export const membershipPlans: MembershipPlan[] = [
     slug: "transformation",
     name: "Quarterly Plan",
     price: "₹9,975",
+    amountInPaise: 997500,
     billingCycle: "/ 3 months*",
     badge: "POPULAR",
     highlighted: true,
@@ -50,6 +53,7 @@ export const membershipPlans: MembershipPlan[] = [
     slug: "half-yearly",
     name: "Half Yearly Plan",
     price: "₹17,999",
+    amountInPaise: 1799900,
     billingCycle: "/ 6 months*",
     features: [
       "Personalized workout guidance",
@@ -66,6 +70,7 @@ export const membershipPlans: MembershipPlan[] = [
     slug: "yearly",
     name: "Yearly Plan",
     price: "₹25,999",
+    amountInPaise: 2599900,
     billingCycle: "/ 12 months*",
     badge: "POPULAR",
     highlighted: true,
@@ -84,6 +89,7 @@ export const membershipPlans: MembershipPlan[] = [
     slug: "personal-coaching",
     name: "Personal Coaching",
     price: "₹18,999",
+    amountInPaise: 1899900,
     billingCycle: "/ month*",
     features: [
       "Dedicated 1-on-1 Personal Coach Support",
@@ -100,3 +106,7 @@ export const membershipPlans: MembershipPlan[] = [
     ctaLabel: "Get My Personal Coach",
   },
 ];
+
+export function getMembershipPlanBySlug(slug: string): MembershipPlan | undefined {
+  return membershipPlans.find((plan) => plan.slug === slug);
+}
